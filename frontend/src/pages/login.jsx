@@ -12,7 +12,7 @@ function Login({setUser}){
 
   const handleLogin = async () => {
     try {
-      const res = await axios.post("http://localhost:8080/user/login", { email, password });
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/user/login`, { email, password });
       console.log(res.data);
       const { token, user } = res.data;
 

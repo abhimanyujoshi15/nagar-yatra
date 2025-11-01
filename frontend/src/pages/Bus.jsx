@@ -19,7 +19,7 @@ export default function Bus() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`http://localhost:8080/bus/${busNumber}`)
+    axios.get(`${import.meta.env.VITE_API_URL}/bus/${busNumber}`)
       .then(res => {
         setBus(res.data);
         setLoading(false);

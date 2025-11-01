@@ -88,7 +88,7 @@ export default function MapView({ trackBusNumber }) {
   }, []);
 
   useEffect(() => {
-    socketRef.current = io("http://localhost:8080", { 
+    socketRef.current = io(`${import.meta.env.VITE_API_URL}`, { 
       transports: ["websocket", "polling"],
       reconnection: true,
       reconnectionAttempts: 5,
@@ -113,7 +113,7 @@ export default function MapView({ trackBusNumber }) {
     const fetchBuses = async () => {
   try {
     const token = localStorage.getItem('token');
-    const response = await fetch("http://localhost:8080/bus", {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/bus`, {
       headers: {
         'Authorization': `Bearer ${token}`
       }

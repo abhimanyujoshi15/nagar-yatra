@@ -35,7 +35,7 @@ export default function Registration() {
     e.preventDefault();
     console.log("Registration Data:", formData);
     try{
-        const res = await axios.post("http://localhost:8080/user",formData);
+        const res = await axios.post(`${import.meta.env.VITE_API_URL}/user`,formData);
         console.log(res.data);
         navigate("/login");
     }catch(err){

@@ -45,7 +45,7 @@ export default function CreateBus() {
       stops: stops.filter(s => !!s)
     };
     try {
-      const res = await axios.post("http://localhost:8080/bus", busData);
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/bus`, busData);
       console.log(res.data);
       alert("Bus created successfully!");
       navigate("/");

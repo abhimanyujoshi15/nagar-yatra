@@ -22,7 +22,7 @@ export default function ShowUserBuses({ onTrackBus }) {
 
   useEffect(() => {
     // Fetch only active buses for passengers
-    axios.get("http://localhost:8080/bus?status=active")
+    axios.get(`${import.meta.env.VITE_API_URL}/bus?status=active`)
       .then(res => setBuses(res.data))
       .catch(() => setBuses([]));
   }, []);

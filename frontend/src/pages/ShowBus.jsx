@@ -26,7 +26,7 @@ export default function ShowBus({user}) {
   const [buses, setBuses] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/bus")
+    axios.get(`${import.meta.env.VITE_API_URL}/bus`)
       .then(res => setBuses(res.data))
       .catch(() => alert("Failed to fetch buses."));
   }, []);
