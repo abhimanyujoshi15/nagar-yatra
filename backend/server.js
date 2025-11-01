@@ -19,7 +19,7 @@ dotenv.config();
 //http server
 const server = http.createServer(app);
 const io = new Server(server,{
-    cors:{origin:"*",
+    cors:{origin:process.env.CLIENT_URL || "*",
           methods: ["GET","POST","PATCH","DELETE"],
     }
 });
@@ -28,7 +28,10 @@ const io = new Server(server,{
 app.set("io", io);
 
 //middleware
-app.use(cors());
+app.use(cors({
+    origin: process.env.CLIENT_URL || "*",
+    credentials: true
+}));
 app.use(express.json());
 app.use(passport.initialize());   // Initialize Passport for auth
 initializePassport(passport);    // Configure Passport strategies
@@ -41,6 +44,12 @@ app.use("/way",way);
 
 //user model->
 app.use("/user",user);
+
+// Health check endpoint for Render
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "OK", message: "Server is running" });
+});
+
 
 //mongoose connect
 main()
